@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D VFX</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+
+    .desc-card {
+      transition: transform 0.2s;
+    }
+    .desc-card:hover {
+      transform: scale(1.05);
+    }
+
+    /* Make video take full carousel area */
+    .carousel-item {
+      height: 350px;
+      position: relative;
+    }
+    .carousel-item video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: translate(-50%, -50%);
+    }
+
+    .search-input {
+      max-width: 250px;
+    }
+
+    /* Banner image fix */
+    .side-banner {
+      object-fit: cover;
+      height: 100vh; /* full screen height */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container-fluid">
+      <!-- Logo -->
+      <a class="navbar-brand me-4" href="#">3D VFX</a>
+
+      <!-- Navbar Items (Flex) -->
+      <div class="d-flex w-100 align-items-center justify-content-between">
+
+        <!-- Left-side links -->
+        <div class="d-flex align-items-center gap-3">
+          <a class="nav-link text-white" href="#">Home</a>
+          <!--a class="nav-link text-white" href="#">Services</a-->
+          <a class="nav-link text-white" href="services.html">Services</a>
+
+          <a class="nav-link text-white" href="#">Gallery</a>
+
+          <a class="nav-link text-white" href="#">About</a>
+          <a class="nav-link text-white" href="#">Contact</a>
+
+          <!-- Dropdown -->
+          <div class="dropdown">
+            <button class="btn btn-success dropdown-toggle" type="button" data-bs-toggle="dropdown">
+              More
+            </button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Gallery</a></li>
+              <li><a class="dropdown-item" href="#">Blog</a></li>
+              <li><a class="dropdown-item" href="#">FAQ</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right-side: search + buttons -->
+        <div class="d-flex ms-auto align-items-center gap-2">
+          <!-- Search bar -->
+          <form class="d-flex me-2" role="search">
+            <input class="form-control search-input me-2" type="search" placeholder="Search">
+            <button class="btn btn-outline-light" type="submit">Search</button>
+          </form>
+
+          <!-- Register & Login -->
+          <div class="d-flex gap-2">
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#registerModal">Register</button>
+            <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Layout with Banners -->
+  <div class="container-fluid my-4">
+    <div class="row">
+      <!-- Left Banner (hidden on small screens) -->
+      <div class="col-md-2 d-none d-md-block">
+        <img src="images/Left-banner.jpg" class="img-fluid side-banner sticky-top" alt="Left Banner">
+    
+
+      </div>
+
+      <!-- Main Content -->
+      <div class="col-md-8">
+        <!-- Full-area Video Slider -->
+        <div id="videoCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#videoCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#videoCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#videoCarousel" data-bs-slide-to="2"></button>
+            <button type="button" data-bs-target="#videoCarousel" data-bs-slide-to="3"></button>
+          </div>
+          <div class="carousel-inner rounded shadow">
+            <div class="carousel-item active">
+              <video autoplay muted loop>
+                <source src="videos/Landscapes1-1.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="carousel-item">
+              <video autoplay muted loop>
+                <source src="videos/caranimation.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="carousel-item">
+              <video autoplay muted loop>
+                <source src="videos/Landscapes1-2.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="carousel-item">
+              <video autoplay muted loop>
+                <source src="videos/Landscapes2.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#videoCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#videoCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+
+        <!-- Small Image Cards with Description -->
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card desc-card shadow-sm">
+              <img src="images/HRR.png" class="card-img-top" alt="img1">
+              <div class="card-body">
+                <h5 class="card-title">Hardware Requirements for 3D Rendering</h5>
+                <p class="card-text">-Processor minimum 8 core intel or AMD. <br>
+                  -GPU must be NVIDIA. 6/8gb VRAM will ok but 12/16 is better.<br>
+                  -RAM minimum 16gb but 32bg is better. <br>
+                  -Storage minimum 1TB SSD is must have. <br>
+                  -Cooling system is very important for long Rendering process, so AIO or after market AIR cooler must to have.
+                </p>
+                <button class="btn btn-primary btn-sm">Read More</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card desc-card shadow-sm">
+              <img src="images/HTIAdon.png" class="card-img-top" alt="img2">
+              <div class="card-body">
+                <h5 class="card-title">Add-ons</h5>
+                <p class="card-text">A Blender add-on is a small piece of Python code that extends Blender’s functionality.
+You can think of it like a plugin or extension — it can add tools, automate tasks, or bring in new features that Blender doesn’t have by default.<br>
+Blender is built to be highly customizable.<br>Add-ons are written in Python, and they can interact directly with Blender’s API.<br>Add-ons can modify Blender’s interface, add new menus, panels, operators, import/export formats, shaders, etc.
+</p>
+                <button class="btn btn-success btn-sm">Learn More</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card desc-card shadow-sm">
+              <img src="images/Rsetting.png" class="card-img-top" alt="img3">
+              <div class="card-body">
+                <h5 class="card-title">Cycles Render Settings</h5>
+                <p class="card-text">Render Device<br>Go to Edit → Preferences → System → Cycles Render Devices.<br>
+                  Choose CUDA (NVIDIA) or OptiX (NVIDIA RTX cards) Choose HIP (AMD) or OneAPI (Intel)<br>Enable GPU Compute in the Render tab.
+                Sampling<br>Render Samples: 128–512 (depends on scene complexity)<br>Viewport Samples: 64–128 (for smooth preview)<br>
+                Enable Adaptive Sampling → Blender will stop early when noise is low.<br>
+                Enable Denoise<br>
+                Render: OptiX (if RTX), or OpenImageDenoise (Intel CPU).<br>
+                Viewport: use less aggressive (NLM or OIDN).
+                </p>
+                <button class="btn btn-warning btn-sm">Explore</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Banner (hidden on small screens) -->
+      <div class="col-md-2 d-none d-md-block">
+        <img src="images/Right-banner.jpg" class="img-fluid side-banner sticky-top" alt="Right Banner">
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Registration Modal -->
+  <div class="modal fade" id="registerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Register</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form>
+            <div class="mb-3">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-control" placeholder="Enter your name">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" placeholder="Enter email">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input type="password" class="form-control" placeholder="Enter password">
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Register</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Login</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" placeholder="Enter email">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input type="password" class="form-control" placeholder="Enter password">
+            </div>
+            <button type="submit" class="btn btn-success w-100">Login</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-3 mt-4">
+    2025 Copyright © 3D VFX. All rights reserved.
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
